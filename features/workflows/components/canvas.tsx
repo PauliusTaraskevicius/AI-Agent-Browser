@@ -8,38 +8,37 @@ import {
   ReactFlow,
   useEdgesState,
   useNodesState,
+  NodeTypes,
 } from "@xyflow/react"
-import type { ColorMode, Connection, Edge, Node } from "@xyflow/react"
+import type { ColorMode, Connection, Edge } from "@xyflow/react"
 import { useTheme } from "next-themes"
 import { useCallback, useSyncExternalStore } from "react"
 import type { CSSProperties } from "react"
 
+import { StepNode } from "@/features/workflows/components/step-node"
+import type { StepNodeType } from "@/features/workflows/nodes/node-registry"
+
 import "@xyflow/react/style.css"
 
-const initialNodes: Node[] = [
+const nodeType: NodeTypes = {
+  step: StepNode,
+}
+
+const initialNodes: StepNodeType[] = [
   {
-    id: "n1",
+    id: "start",
+    type: "step",
     position: { x: 0, y: 0 },
-    data: { label: "Node 1" },
-    type: "input",
-  },
-  {
-    id: "n2",
-    position: { x: 100, y: 100 },
-    data: { label: "Node 2" },
-    type: "output",
+    data: {
+      type: "start",
+      kind: "trigger",
+      title: "Start",
+      values: {},
+    },
   },
 ]
 
-const initialEdges: Edge[] = [
-  {
-    id: "n1-n2",
-    source: "n1",
-    target: "n2",
-    type: "smoothstep",
-    label: "connects with",
-  },
-]
+const initialEdges: Edge[] = []
 
 const emptySubscribe = () => () => {}
 
@@ -68,6 +67,7 @@ export function Canvas() {
   return (
     <div className="size-full">
       <ReactFlow
+        nodeTypes={nodeType}
         forceColorMode={colorMode}
         nodes={nodes}
         edges={edges}

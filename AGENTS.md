@@ -10,6 +10,10 @@ Derive database types from the Drizzle schema — never hand-write custom or par
 
 <!-- END:nextjs-agent-rules -->
 
+# React Flow
+
+React Flow APIs, components, and usage may differ from your training data. Whenever working with React Flow in this project, do not rely on memory — consult https://reactflow.dev/llms.txt before writing or changing code.
+
 <!-- TRIGGER.DEV SKILLS START -->
 ## Trigger.dev agent skills
 
